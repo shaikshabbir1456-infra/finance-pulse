@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════
+   AURORA FINTECH THEME — Design Tokens
+══════════════════════════════════════════════════════════════ */
+:root {
+  /* Background layers */
+  --bg-void:    #030308;
+  --bg-surface: #080813;
+  --bg-card:    rgba(255, 255, 255, 0.032);
+  --bg-card-hover: rgba(255, 255, 255, 0.055);
+
+  /* Aurora accent palette */
+  --aurora-violet: #7c3aed;
+  --aurora-violet-bright: #a855f7;
+  --aurora-cyan:   #06b6d4;
+  --aurora-cyan-bright: #22d3ee;
+  --aurora-coral:  #f97316;
+  --aurora-coral-bright: #fb923c;
+  --aurora-green:  #10b981;
+  --aurora-green-bright: #34d399;
+  --aurora-rose:   #f43f5e;
+  --aurora-pink:   #ec4899;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-glow-violet: rgba(124, 58, 237, 0.4);
+  --border-glow-cyan: rgba(6, 182, 212, 0.4);
+  --border-glow-coral: rgba(249, 115, 22, 0.4);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  /* Sidebar */
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 64px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BASE RESET
+══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--bg-void);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Aurora animated background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(249, 115, 22, 0.06) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.4); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.6); }
+
+/* ══════════════════════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════════════════════ */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: rgba(8, 8, 19, 0.96);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+  backdrop-filter: blur(20px);
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GLASS CARDS
+══════════════════════════════════════════════════════════════ */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+}
+
+.glass-card.glow-violet {
+  box-shadow: 0 0 0 1px var(--border-glow-violet), 0 0 30px rgba(124, 58, 237, 0.1);
+}
+.glass-card.glow-cyan {
+  box-shadow: 0 0 0 1px var(--border-glow-cyan), 0 0 30px rgba(6, 182, 212, 0.1);
+}
+.glass-card.glow-coral {
+  box-shadow: 0 0 0 1px var(--border-glow-coral), 0 0 30px rgba(249, 115, 22, 0.1);
+}
+.glass-card.glow-green {
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4), 0 0 30px rgba(16, 185, 129, 0.1);
+}
+
+/* lift on hover */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   AURORA GRADIENT BADGES / BUTTONS
+══════════════════════════════════════════════════════════════ */
+.btn-aurora {
+  background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-cyan));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+.btn-aurora:hover::after { background: rgba(255,255,255,0.08); }
+.btn-aurora:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: #94a3b8;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover {
+  background: var(--bg-card-hover);
+  color: #e2e8f0;
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+══════════════════════════════════════════════════════════════ */
+.mono { font-family: var(--font-mono); }
+
+.text-aurora-violet { color: var(--aurora-violet-bright); }
+.text-aurora-cyan   { color: var(--aurora-cyan-bright); }
+.text-aurora-coral  { color: var(--aurora-coral-bright); }
+.text-aurora-green  { color: var(--aurora-green-bright); }
+.text-aurora-rose   { color: var(--aurora-rose); }
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f1f5f9;
+}
+.section-sub {
+  font-size: 0.72rem;
+  color: #475569;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FORM INPUTS
+══════════════════════════════════════════════════════════════ */
+.aurora-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.aurora-input::placeholder { color: #334155; }
+.aurora-input:focus {
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+.aurora-input[type="date"] { color-scheme: dark; }
+.aurora-input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+
+/* select */
+select.aurora-input { cursor: pointer; }
+
+/* label */
+.aurora-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TABLE
+══════════════════════════════════════════════════════════════ */
+.aurora-table th {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #334155;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.aurora-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+.aurora-table tr:last-child td { border-bottom: none; }
+.aurora-table tbody tr {
+  transition: background 0.15s;
+}
+.aurora-table tbody tr:hover { background: rgba(255,255,255,0.035); }
+
+/* ══════════════════════════════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════════════════════════════ */
+.aurora-progress {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.aurora-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SIDEBAR NAV ITEMS
+══════════════════════════════════════════════════════════════ */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+  text-decoration: none;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); color: #94a3b8; }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.08));
+  color: #c4b5fd;
+  border: 1px solid rgba(124,58,237,0.3);
+}
+.nav-item.active .nav-icon { color: var(--aurora-violet-bright); }
+
+/* ══════════════════════════════════════════════════════════════
+   BADGE PILLS
+══════════════════════════════════════════════════════════════ */
+.pill-income {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16,185,129,0.2);
+}
+.pill-expense {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+  border: 1px solid rgba(244,63,94,0.2);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STAT NUMBER (big mono display numbers)
+══════════════════════════════════════════════════════════════ */
+.stat-number {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GLOW DOTS / DECORATION
+══════════════════════════════════════════════════════════════ */
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+  display: inline-block;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MOBILE TABS (bottom bar)
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .mobile-tabs {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(8, 8, 19, 0.96);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(20px);
+    padding: 8px 4px 12px;
+  }
+  .main-content { padding-bottom: 80px; }
+}
+
+@media (min-width: 769px) {
+  .mobile-tabs { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOOLTIP
+══════════════════════════════════════════════════════════════ */
+.recharts-tooltip-wrapper { z-index: 100; }
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+══════════════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 16px rgba(124,58,237,0.25); }
+  50%       { box-shadow: 0 0 32px rgba(124,58,237,0.5); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease both; }
+.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #7c3aed, #22d3ee, #f97316, #7c3aed);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* stagger children animations */
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
